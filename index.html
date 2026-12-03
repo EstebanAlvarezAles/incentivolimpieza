@@ -143,13 +143,59 @@
   .fade{animation:fadeIn .35s ease}
   @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
+  /* ---------- CELULAR ---------- */
   @media (max-width:640px){
-    .card{padding:56px 10px 14px}
-    table{font-size:13px}
-    tbody td,thead th{padding:8px 6px}
-    .score{min-width:58px;font-size:16px}
-    .bar-cell{min-width:90px}
-    .hide-sm{display:none}
+    body{background-attachment:scroll}
+    .wrap{padding:18px 12px 40px}
+    h1{font-size:clamp(28px,9.5vw,44px);-webkit-text-stroke:1.2px #8a4b00}
+    .kicker{font-size:16px}
+    .ribbon{padding:8px 28px;font-size:15px}
+    .card{padding:50px 10px 14px;margin-top:44px;border-radius:20px}
+    .pill{padding:8px 20px;font-size:18px;gap:8px}
+
+    /* filas -> tarjetas */
+    thead{display:none}
+    table,tbody{display:block}
+    tbody tr{
+      display:grid;grid-template-columns:repeat(6,1fr);gap:8px 6px;
+      padding:10px;border-radius:16px;margin-bottom:10px;
+    }
+    tbody tr:hover{transform:none;box-shadow:none}
+    tbody td{padding:0;border-radius:0 !important}
+    tbody td:nth-child(1){grid-column:1;grid-row:1;align-self:center}
+    tbody td.name{grid-column:2 / 7;grid-row:1;align-self:center;font-size:15px;line-height:1.2}
+    tbody td[data-label]{
+      grid-row:2;grid-column:span 2;background:rgba(255,255,255,.85);border-radius:12px !important;
+      padding:6px 4px;font-size:15px;align-self:stretch;
+    }
+    tbody td[data-label]::before{
+      content:attr(data-label);display:block;font-size:10px;font-weight:900;color:#5a6f9c;
+      text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;
+    }
+    tbody td.bar-cell{min-width:0;background:transparent;padding:0}
+    tbody td.bar-cell::before{color:var(--blue-800)}
+    .score{min-width:0;width:100%;padding:3px 4px;font-size:16px;border-radius:10px}
+    .bar{display:none}
+    .rank{width:34px;height:34px;font-size:15px}
+
+    /* botones: franja deslizable y fija arriba */
+    .filters-title{margin:30px 0 8px;font-size:17px}
+    .filters{
+      position:sticky;top:0;z-index:5;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;
+      padding:10px 8px 14px;margin:0 -12px;gap:10px;scroll-snap-type:x proximity;
+      background:linear-gradient(180deg,rgba(8,40,120,.97),rgba(8,40,120,.85));
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    }
+    .filters::-webkit-scrollbar{display:none}
+    .btn{flex:0 0 auto;scroll-snap-align:start;padding:8px 14px;font-size:13px;box-shadow:0 4px 0 #061f5c}
+
+    .summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .kpi{min-width:0;padding:8px}
+    .kpi b{font-size:21px}
+    .kpi span{font-size:10px}
+    .legend{font-size:12px;gap:6px 14px}
+    footer{font-size:20px}
+    .sparkle{font-size:13px}
   }
 </style>
 </head>
@@ -238,9 +284,9 @@ document.getElementById('supBody').innerHTML = sups.map((s,i) => `
   <tr class="clickable ${i<3?'r'+(i+1):''}" data-sup="${s.sup}">
     <td><span class="rank">${i+1}</span></td>
     <td class="name">${s.sup}${i===0?'<span class="medal">⭐</span>':''}<small>${countBySup[s.sup]||0} mercaderistas</small></td>
-    <td>${fmt(s.exh)}</td>
-    <td>${fmt(s.sos)}</td>
-    <td class="bar-cell"><span class="score">${fmt(s.tot)}</span>
+    <td data-label="Exhib.">${fmt(s.exh)}</td>
+    <td data-label="SOS">${fmt(s.sos)}</td>
+    <td class="bar-cell" data-label="Total"><span class="score">${fmt(s.tot)}</span>
       <div class="bar"><span style="width:${(s.tot/maxSup*100).toFixed(1)}%"></span></div></td>
   </tr>`).join('');
 
@@ -268,26 +314,27 @@ function render(key){
     <tr class="${m.rank<=3?'r'+m.rank:''}">
       <td><span class="rank">${m.rank}</span></td>
       <td class="name">${title(m.name)}${m.rank<=3?'<span class="medal">'+medal(m.rank-1)+'</span>':''}${key==='ALL'?'<small>Sup: '+m.sup+'</small>':''}</td>
-      <td>${fmt(m.exh)}</td>
-      <td>${fmt(m.sos)}</td>
-      <td class="bar-cell"><span class="score">${fmt(m.tot)}</span>
+      <td data-label="Exhib.">${fmt(m.exh)}</td>
+      <td data-label="SOS">${fmt(m.sos)}</td>
+      <td class="bar-cell" data-label="Total"><span class="score">${fmt(m.tot)}</span>
         <div class="bar"><span style="width:${(m.tot/maxM*100).toFixed(1)}%"></span></div></td>
     </tr>`).join('');
   body.classList.remove('fade'); void body.offsetWidth; body.classList.add('fade');
 }
 
-filtersEl.addEventListener('click', e => { const b = e.target.closest('.btn'); if (b) render(b.dataset.key); });
+filtersEl.addEventListener('click', e => { const b = e.target.closest('.btn'); if (b) { render(b.dataset.key); b.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); } });
 document.getElementById('supBody').addEventListener('click', e => {
   const tr = e.target.closest('tr'); if (!tr) return;
   render(tr.dataset.sup);
-  document.getElementById('filters').scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById('mercCard').scrollIntoView({behavior:'smooth', block:'start'});
 });
 render('ALL');
 
 // confetti + sparkles
 const colors = ['#ffd43b','#f5a800','#ff3b3b','#ffffff','#2a6cf0','#e11d48'];
 const cf = document.getElementById('confetti');
-for (let i = 0; i < 36; i++) {
+const mobile = window.innerWidth < 640;
+for (let i = 0; i < (mobile ? 14 : 36); i++) {
   const c = document.createElement('i');
   c.style.left = Math.random()*100 + 'vw';
   c.style.background = colors[i % colors.length];
@@ -297,7 +344,7 @@ for (let i = 0; i < 36; i++) {
   c.style.animationDelay = (-Math.random()*16) + 's';
   cf.appendChild(c);
 }
-for (let i = 0; i < 18; i++) {
+for (let i = 0; i < (mobile ? 8 : 18); i++) {
   const s = document.createElement('div');
   s.className = 'sparkle'; s.textContent = '✦';
   s.style.left = Math.random()*100 + 'vw'; s.style.top = Math.random()*100 + 'vh';
