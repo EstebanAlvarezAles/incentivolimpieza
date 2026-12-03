@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incentivo Canasta Limpieza Nov-Dic</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-900:#06205f; --blue-800:#0a2f86; --blue-700:#0d3fb0; --blue-600:#1452d6; --blue-500:#2a6cf0; --blue-100:#e8f0ff;
+    --gold-1:#fff3a8; --gold-2:#ffd43b; --gold-3:#f5a800; --gold-4:#c77a00;
+    --silver:#c9d3e3; --bronze:#e0905a; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Nunito',system-ui,sans-serif; color:var(--blue-900); min-height:100vh;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(255,255,255,.55) 0%, rgba(80,150,255,.25) 25%, transparent 55%),
+      repeating-conic-gradient(from 0deg at 50% 0%, rgba(255,255,255,.06) 0deg 6deg, transparent 6deg 12deg),
+      linear-gradient(180deg,#0b47c9 0%, #0a36a0 45%, #072776 100%);
+    background-attachment:fixed; overflow-x:hidden;
+  }
+  /* confetti */
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .confetti i{position:absolute;top:-30px;width:12px;height:26px;border-radius:3px;opacity:.9;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  .sparkle{position:fixed;pointer-events:none;z-index:0;color:#fff;font-size:18px;animation:twinkle 2.4s ease-in-out infinite;text-shadow:0 0 10px #fff,0 0 20px #ffe36b}
+  @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+
+  /* header */
+  header{text-align:center;margin-bottom:26px}
+  .kicker{
+    display:inline-block;font-family:'Baloo 2';font-weight:800;color:#fff;font-size:clamp(20px,3vw,32px);letter-spacing:1px;
+    text-shadow:0 3px 0 var(--blue-800),0 6px 14px rgba(0,0,0,.35);
+  }
+  h1{
+    font-family:'Baloo 2';font-weight:800;line-height:.95;margin:4px 0 0;
+    font-size:clamp(38px,7.2vw,86px);letter-spacing:1px;
+    background:linear-gradient(180deg,var(--gold-1) 0%,var(--gold-2) 40%,var(--gold-3) 70%,var(--gold-4) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:2px #8a4b00;
+    filter:drop-shadow(0 5px 0 var(--blue-900)) drop-shadow(0 10px 18px rgba(0,0,0,.45));
+  }
+  .ribbon{
+    display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:10px 46px;
+    font-family:'Baloo 2';font-weight:800;font-size:clamp(16px,2.4vw,26px);color:var(--blue-800);
+    background:linear-gradient(180deg,#fff6c2,#ffd54a 55%,#f0b000);
+    clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+    box-shadow:0 6px 18px rgba(0,0,0,.3);
+  }
+  .star{color:var(--gold-2);text-shadow:0 0 12px rgba(255,210,60,.9)}
+
+  /* cards */
+  .card{
+    background:linear-gradient(180deg,#ffffff 0%,#f4f8ff 100%);border-radius:26px;padding:62px 22px 22px;margin-top:52px;position:relative;
+    border:4px solid #fff;
+    box-shadow:0 0 0 4px rgba(120,180,255,.55),0 0 34px rgba(140,200,255,.6),0 18px 40px rgba(0,0,0,.35);
+  }
+  .pill{
+    position:absolute;top:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    display:flex;align-items:center;gap:12px;padding:10px 38px;border-radius:999px;
+    font-family:'Baloo 2';font-weight:800;font-size:clamp(18px,2.6vw,30px);color:#fff;
+    background:linear-gradient(180deg,#2f74ff 0%,#0d3fb0 60%,#082b80 100%);
+    border:3px solid #fff;box-shadow:0 6px 0 #061f5c,0 10px 22px rgba(0,0,0,.35);
+    text-shadow:0 2px 0 rgba(0,0,0,.35);
+  }
+  .pill .ico{font-size:1.15em;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto;border-radius:16px}
+  table{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:15px}
+  thead th{
+    font-family:'Baloo 2';font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.5px;
+    color:#fff;background:var(--blue-700);padding:12px 14px;text-align:center;
+  }
+  thead th:first-child{border-radius:12px 0 0 12px}
+  thead th:last-child{border-radius:0 12px 12px 0}
+  thead th.left{text-align:left}
+  tbody tr{background:var(--blue-100);transition:transform .15s, box-shadow .15s}
+  tbody tr:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(13,63,176,.18)}
+  tbody td{padding:10px 14px;text-align:center;font-weight:700}
+  tbody td:first-child{border-radius:12px 0 0 12px}
+  tbody td:last-child{border-radius:0 12px 12px 0}
+  td.name{text-align:left;font-weight:800;color:var(--blue-900)}
+  td.name small{display:block;font-weight:700;color:#5a6f9c;font-size:12px}
+  .rank{
+    width:38px;height:38px;border-radius:50%;display:inline-grid;place-items:center;
+    font-family:'Baloo 2';font-weight:800;font-size:17px;color:#fff;background:var(--blue-600);
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);
+  }
+  tr.r1 .rank{background:linear-gradient(180deg,#fff1a0,#ffc928 50%,#d89100);color:#6b3d00}
+  tr.r2 .rank{background:linear-gradient(180deg,#ffffff,#c9d3e3 55%,#8f9bb0);color:#2b3850}
+  tr.r3 .rank{background:linear-gradient(180deg,#ffd8b5,#e0905a 55%,#a5552a);color:#4a1f00}
+  tr.r1{background:linear-gradient(90deg,#fff6cc,#ffe98a)}
+  tr.r2{background:linear-gradient(90deg,#f4f6fa,#dfe5ef)}
+  tr.r3{background:linear-gradient(90deg,#ffeee0,#ffd9bd)}
+  .medal{font-size:20px;margin-left:6px;vertical-align:middle}
+
+  .score{
+    display:inline-block;min-width:76px;padding:6px 12px;border-radius:14px;
+    font-family:'Baloo 2';font-weight:800;font-size:19px;color:var(--blue-900);
+    background:linear-gradient(180deg,#fff7c4,#ffd54a 55%,#f2b200);
+    border:2px solid #fff;box-shadow:0 3px 0 #c98a00,0 4px 10px rgba(0,0,0,.18);
+  }
+  .bar-cell{min-width:150px}
+  .bar{height:10px;border-radius:99px;background:#cddbfb;overflow:hidden;margin-top:6px}
+  .bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2a6cf0,#0d3fb0)}
+  .sub{font-size:12px;color:#5a6f9c;font-weight:700}
+  tr.clickable{cursor:pointer}
+
+  /* supervisor buttons */
+  .filters-title{
+    text-align:center;margin:44px 0 14px;font-family:'Baloo 2';font-weight:800;color:#fff;font-size:clamp(18px,2.4vw,26px);
+    text-shadow:0 3px 0 var(--blue-900),0 6px 14px rgba(0,0,0,.3);
+  }
+  .filters{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{
+    cursor:pointer;border:3px solid #fff;border-radius:999px;padding:10px 20px;
+    font-family:'Nunito';font-weight:900;font-size:14px;color:#fff;
+    background:linear-gradient(180deg,#3a7dff 0%,#1452d6 55%,#0a36a0 100%);
+    box-shadow:0 5px 0 #061f5c,0 8px 16px rgba(0,0,0,.3);transition:transform .12s, box-shadow .12s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #061f5c}
+  .btn.active{
+    color:var(--blue-900);background:linear-gradient(180deg,#fff6c2,#ffd54a 55%,#f0b000);
+    box-shadow:0 5px 0 #a86f00,0 0 22px rgba(255,214,70,.8);
+  }
+  .btn .n{display:inline-block;margin-left:6px;padding:0 8px;border-radius:99px;background:rgba(255,255,255,.25);font-size:12px}
+  .btn.active .n{background:rgba(6,32,95,.15)}
+
+  .summary{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:14px}
+  .kpi{background:var(--blue-100);border-radius:16px;padding:10px 20px;text-align:center;min-width:150px;border:2px solid #d3e1ff}
+  .kpi b{display:block;font-family:'Baloo 2';font-size:26px;color:var(--blue-700);line-height:1.1}
+  .kpi span{font-size:12px;font-weight:800;color:#5a6f9c;text-transform:uppercase;letter-spacing:.4px}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin-top:16px;font-size:13px;font-weight:800;color:#3c5285}
+  footer{text-align:center;margin-top:34px;color:#fff;font-family:'Baloo 2';font-weight:800;font-size:24px;text-shadow:0 3px 0 var(--blue-900)}
+  footer small{display:block;font-family:'Nunito';font-size:12px;font-weight:700;opacity:.8;text-shadow:none}
+
+  .fade{animation:fadeIn .35s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  @media (max-width:640px){
+    .card{padding:56px 10px 14px}
+    table{font-size:13px}
+    tbody td,thead th{padding:8px 6px}
+    .score{min-width:58px;font-size:16px}
+    .bar-cell{min-width:90px}
+    .hide-sm{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="confetti" id="confetti"></div>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">CON LIMPIEZA GANAMOS TODOS</div>
+    <h1>INCENTIVO CANASTA<br>LIMPIEZA NOV-DIC</h1>
+    <div class="ribbon"><span class="star">★</span> Resultados del Incentivo <span class="star">★</span></div>
+  </header>
+
+  <!-- SUPERVISORES -->
+  <section class="card">
+    <div class="pill"><span class="ico">🏆</span>Ranking Supervisoras</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th class="left">Supervisor</th>
+            <th>Puntaje Exhibiciones</th>
+            <th>Puntaje SOS</th>
+            <th>Puntaje Total</th>
+          </tr>
+        </thead>
+        <tbody id="supBody"></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span>⭐ Premio a la supervisora con los mejores resultados</span>
+      <span>👆 Toca una fila para ver a sus mercaderistas</span>
+    </div>
+  </section>
+
+  <!-- FILTROS -->
+  <div class="filters-title">Elige un supervisor para ver a su equipo</div>
+  <div class="filters" id="filters"></div>
+
+  <!-- MERCADERISTAS -->
+  <section class="card" id="mercCard">
+    <div class="pill"><span class="ico">🛒</span><span id="mercTitle">Ranking Mercaderistas</span></div>
+    <div class="summary" id="summary"></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th class="left">Mercaderista</th>
+            <th>Puntaje Exhibiciones</th>
+            <th>Puntaje SOS</th>
+            <th>Puntaje Total</th>
+          </tr>
+        </thead>
+        <tbody id="mercBody"></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span>🥇 1.er lugar: Licuadora + Kit $50</span>
+      <span>🥈 2.º lugar: Sanduchera + Kit $50</span>
+      <span>🥉 3.er lugar: Kit de producto $50</span>
+      <span># = posición en el ranking general</span>
+    </div>
+  </section>
+
+  <footer>Canal Moderno<small>Misión 1: SOS en percha · Misión 2: Calidad de exhibición</small></footer>
+</div>
+
+<script>
+const DATA = {"m": [{"sup": "Delia Iraida Parraga Velez", "name": "Zambrano Mendoza Ana Lucia", "exh": 13.5, "sos": 2.2641, "tot": 15.7641}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Vilela Aveiga Kerly Julissa", "exh": 13.5, "sos": 0.6684, "tot": 14.1684}, {"sup": "Sara Cristina Caicedo Jimenez", "name": "Yugsi Alvarez Myriam Marisol", "exh": 12, "sos": 1.4611, "tot": 13.4611}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Zambrano Herrera Betty Gabriela", "exh": 10.5, "sos": 2.1575, "tot": 12.6575}, {"sup": "Belen Estefania Guerrero Narvaez", "name": "Vicu\u00f1a Campoverde Kevin Elias", "exh": 11, "sos": 1.2731, "tot": 12.2731}, {"sup": "Sara Cristina Caicedo Jimenez", "name": "Hurtado Tamaquiza Darwin Javier", "exh": 10, "sos": 2.0961, "tot": 12.0961}, {"sup": "Delia Iraida Parraga Velez", "name": "Ormaza Alava Alicia Marilin", "exh": 11.5, "sos": 0.5215, "tot": 12.0215}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Baja\u00f1a Merelo Andres Antonio", "exh": 10.75, "sos": 0.9862, "tot": 11.7362}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Sa\u00f1ay Liriano Genesis Tamara", "exh": 9, "sos": 1.1122, "tot": 10.1122}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Zambrano Matamoros Jose Antonio", "exh": 10, "sos": 0, "tot": 10}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Sanchez Huertas Gabriela De Los Angeles", "exh": 8.25, "sos": 1.3917, "tot": 9.6417}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Rivas Barriga Jonathan Steeven", "exh": 8, "sos": 1.4124, "tot": 9.4124}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Sanchez Asanza Gloria Azucena", "exh": 8.5, "sos": 0.6671, "tot": 9.1671}, {"sup": "Karina Alexandra Carrion Feijoo", "name": "Padron Correa Gabriel Karim", "exh": 9, "sos": 0, "tot": 9}, {"sup": "Beatriz Narcisa Choez Baque", "name": "Nu\u00f1ez Cusin Andres Steven", "exh": 8, "sos": 0, "tot": 8}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Choez Vera Gary Teodoro", "exh": 8, "sos": 0, "tot": 8}, {"sup": "Delia Iraida Parraga Velez", "name": "Plaza Romero Maria Jose", "exh": 6.6667, "sos": 1.1331, "tot": 7.7998}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Quimis Lino Jefferson Rafael", "exh": 7, "sos": 0.6775, "tot": 7.6775}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Murillo Baque John Edward", "exh": 6, "sos": 1.4677, "tot": 7.4677}, {"sup": "Beatriz Narcisa Choez Baque", "name": "Benavides Nazati Ana Lucila", "exh": 6, "sos": 1.1344, "tot": 7.1344}, {"sup": "Delia Iraida Parraga Velez", "name": "Baque Choez Christian Alberto", "exh": 5, "sos": 1.1373, "tot": 6.1373}, {"sup": "Beatriz Narcisa Choez Baque", "name": "Saltos Molina Stalin Dario", "exh": 3, "sos": 3.0077, "tot": 6.0077}, {"sup": "Delia Iraida Parraga Velez", "name": "Rodriguez Perez Jessica Olga", "exh": 2, "sos": 3.996, "tot": 5.996}, {"sup": "Beatriz Narcisa Choez Baque", "name": "Sanchez Calle Olga Piedad", "exh": 4.25, "sos": 1.7021, "tot": 5.9521}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Valdez Cordero Maria Fernanda", "exh": 4.25, "sos": 1.3429, "tot": 5.5929}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Velastegui Felix Vanesa Lisken", "exh": 5.5, "sos": 0, "tot": 5.5}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Tuarez Ca\u00f1arte Heriberto Josue", "exh": 2.75, "sos": 2.5607, "tot": 5.3107}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Pinargote Gurumendi Jose Manuel", "exh": 4.8333, "sos": 0.389, "tot": 5.2223}, {"sup": "Delia Iraida Parraga Velez", "name": "Vera Zambrano Ricardo Agustin", "exh": 4, "sos": 1.0246, "tot": 5.0246}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Cabeza Burgos Santiago Joel", "exh": 4, "sos": 1.0188, "tot": 5.0188}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Bello Rivas Ericka Soraya", "exh": 3.3333, "sos": 1.5544, "tot": 4.8878}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Garcia Barzola Evelyn Jesenia", "exh": 3.5, "sos": 1.0636, "tot": 4.5636}, {"sup": "Beatriz Narcisa Choez Baque", "name": "Bonilla Jumbo Liliana Marisela", "exh": 3.5, "sos": 0.9264, "tot": 4.4264}, {"sup": "Karina Alexandra Carrion Feijoo", "name": "Giron Ceballo Nerluska Alessa", "exh": 2.5, "sos": 1.764, "tot": 4.264}, {"sup": "Sara Cristina Caicedo Jimenez", "name": "Cabezas Jaramillo Monica Margarita", "exh": 3.5, "sos": 0.6466, "tot": 4.1466}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Rodriguez Oca\u00f1a Wilmer Luis", "exh": 3, "sos": 1.0755, "tot": 4.0755}, {"sup": "Delia Iraida Parraga Velez", "name": "Mu\u00f1oz Chavez Genesses Dolores", "exh": 3, "sos": 1.0037, "tot": 4.0037}, {"sup": "Beatriz Narcisa Choez Baque", "name": "Diaz Tambaco Diego Patricio", "exh": 4, "sos": 0, "tot": 4}, {"sup": "Beatriz Narcisa Choez Baque", "name": "Chiluiza Chango Edgar Fernando", "exh": 2.1667, "sos": 1.5502, "tot": 3.7169}, {"sup": "Belen Estefania Guerrero Narvaez", "name": "Moyan Suarez Mayra Moraima", "exh": 2, "sos": 1.6897, "tot": 3.6897}, {"sup": "Delia Iraida Parraga Velez", "name": "Sanchez Zambrano Nahomy Barbara", "exh": 0, "sos": 3.532, "tot": 3.532}, {"sup": "Karina Alexandra Carrion Feijoo", "name": "Falcones Casierra Alba Mercedes", "exh": 1.75, "sos": 1.4978, "tot": 3.2478}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Apolinario Alvarado Miguel Angel", "exh": 1.25, "sos": 1.6701, "tot": 2.9201}, {"sup": "Delia Iraida Parraga Velez", "name": "Yagual Tutiven Georgina Xiomara", "exh": 2.5, "sos": 0.3903, "tot": 2.8903}, {"sup": "Nataly Jazmin Torres Barahona", "name": "Rubio Benitez Carlos David", "exh": 1.8333, "sos": 0.878, "tot": 2.7113}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Segovia Conforme Maria Jose", "exh": 2, "sos": 0.591, "tot": 2.591}, {"sup": "Beatriz Narcisa Choez Baque", "name": "Cueva Custodio Jose Alberto", "exh": 2, "sos": 0.3451, "tot": 2.3451}, {"sup": "Nataly Jazmin Torres Barahona", "name": "Vallejo Borja Nelson Xavier", "exh": 0, "sos": 2.3063, "tot": 2.3063}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Saldarriaga Nacipucha Joselyne Elizabeth", "exh": 1.5, "sos": 0.6944, "tot": 2.1944}, {"sup": "Nataly Jazmin Torres Barahona", "name": "Yumbo Cepeda Juan Carlos", "exh": 0, "sos": 2.0168, "tot": 2.0168}, {"sup": "Nataly Jazmin Torres Barahona", "name": "Chamba Vergara Melany Daniela", "exh": 2, "sos": 0, "tot": 2}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Unamuno Zamora Carla Rosangela", "exh": 2, "sos": 0, "tot": 2}, {"sup": "Sara Cristina Caicedo Jimenez", "name": "Zumba Pati\u00f1o Jenny Gabriela", "exh": 0, "sos": 1.7136, "tot": 1.7136}, {"sup": "Delia Iraida Parraga Velez", "name": "Mendoza Moreira Maria Gissela", "exh": 1.5, "sos": 0, "tot": 1.5}, {"sup": "Delia Iraida Parraga Velez", "name": "Bravo Barreiro Angela Veronica", "exh": 0, "sos": 1.4481, "tot": 1.4481}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Moscoso Yaguachi Carla Stefany", "exh": 0, "sos": 1.3342, "tot": 1.3342}, {"sup": "Nataly Jazmin Torres Barahona", "name": "Soria Pazmi\u00f1o Katherin Geovanna", "exh": 1.25, "sos": 0, "tot": 1.25}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Castro Roman Claribel Adelaida", "exh": 0, "sos": 1.2368, "tot": 1.2368}, {"sup": "Karina Alexandra Carrion Feijoo", "name": "Coello Arias Kevin Alejandro", "exh": 0, "sos": 1.1667, "tot": 1.1667}, {"sup": "Beatriz Narcisa Choez Baque", "name": "Vilema Yetacama Marcia Geoconda", "exh": 0, "sos": 1.1496, "tot": 1.1496}, {"sup": "Beatriz Narcisa Choez Baque", "name": "Lainez Delgado Dannes Ronaldo", "exh": 0, "sos": 1.1348, "tot": 1.1348}, {"sup": "Mery Eugenia Mendoza Prado", "name": "Blacio Diaz Juleysi Lizbeth", "exh": 0, "sos": 1.0585, "tot": 1.0585}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Erick Alvarado Meza", "exh": 0, "sos": 1.0549, "tot": 1.0549}, {"sup": "Belen Estefania Guerrero Narvaez", "name": "Caicedo Mosquera Mabel Judith", "exh": 0, "sos": 1.0372, "tot": 1.0372}, {"sup": "Beatriz Narcisa Choez Baque", "name": "Villegas Altafuya Nuris Diana", "exh": 0.5, "sos": 0.3194, "tot": 0.8194}, {"sup": "Mery Eugenia Mendoza Prado", "name": "De La Cruz Delgado Victoria Xiomara", "exh": 0, "sos": 0.5655, "tot": 0.5655}, {"sup": "Nataly Jazmin Torres Barahona", "name": "Figueroa Nu\u00f1ez Francisco Javier", "exh": 0, "sos": 0.5411, "tot": 0.5411}, {"sup": "Nataly Jazmin Torres Barahona", "name": "Benalcazar Nicolalde David Alejandro", "exh": 0, "sos": 0, "tot": 0}, {"sup": "Erick Fabricio Alvarado Meza", "name": "Agui\u00f1o Sellan Martha Aracely", "exh": 0, "sos": 0, "tot": 0}], "s": [{"sup": "Belen Estefania Guerrero Narvaez", "exh": 8, "sos": 1.3926, "tot": 9.3926}, {"sup": "Sara Cristina Caicedo Jimenez", "exh": 7.25, "sos": 1.4315, "tot": 8.6815}, {"sup": "Mery Eugenia Mendoza Prado", "exh": 6.4706, "sos": 1.1259, "tot": 7.5965}, {"sup": "Delia Iraida Parraga Velez", "exh": 5.6071, "sos": 1.4971, "tot": 7.1043}, {"sup": "Erick Fabricio Alvarado Meza", "exh": 4.8421, "sos": 0.8612, "tot": 5.7033}, {"sup": "Karina Alexandra Carrion Feijoo", "exh": 4.4167, "sos": 1.4816, "tot": 5.8982}, {"sup": "Beatriz Narcisa Choez Baque", "exh": 3.5, "sos": 0.9239, "tot": 4.4239}, {"sup": "Nataly Jazmin Torres Barahona", "exh": 1.6667, "sos": 1.0795, "tot": 2.7461}]};
+
+const fmt = n => n.toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2});
+const title = s => s.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
+const shortName = s => { const p = s.split(' '); return p.length >= 3 ? p[0] + ' ' + p[2] : s; };
+const medal = i => i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '';
+
+// sort both tables by total
+const sups = [...DATA.s].sort((a,b) => b.tot - a.tot);
+const mercs = [...DATA.m].sort((a,b) => b.tot - a.tot).map((m,i) => ({...m, rank:i+1}));
+const maxSup = Math.max(...sups.map(s => s.tot));
+const countBySup = mercs.reduce((acc,m) => (acc[m.sup] = (acc[m.sup]||0)+1, acc), {});
+
+// supervisor table
+document.getElementById('supBody').innerHTML = sups.map((s,i) => `
+  <tr class="clickable ${i<3?'r'+(i+1):''}" data-sup="${s.sup}">
+    <td><span class="rank">${i+1}</span></td>
+    <td class="name">${s.sup}${i===0?'<span class="medal">⭐</span>':''}<small>${countBySup[s.sup]||0} mercaderistas</small></td>
+    <td>${fmt(s.exh)}</td>
+    <td>${fmt(s.sos)}</td>
+    <td class="bar-cell"><span class="score">${fmt(s.tot)}</span>
+      <div class="bar"><span style="width:${(s.tot/maxSup*100).toFixed(1)}%"></span></div></td>
+  </tr>`).join('');
+
+// filter buttons
+const filtersEl = document.getElementById('filters');
+const btns = [{key:'ALL',label:'Todos',n:mercs.length}, ...sups.map(s => ({key:s.sup,label:shortName(s.sup),n:countBySup[s.sup]||0}))];
+filtersEl.innerHTML = btns.map(b => `<button class="btn" data-key="${b.key}" title="${b.key==='ALL'?'Todos':b.key}">${b.label}<span class="n">${b.n}</span></button>`).join('');
+
+function render(key){
+  filtersEl.querySelectorAll('.btn').forEach(b => b.classList.toggle('active', b.dataset.key === key));
+  const list = key === 'ALL' ? mercs : mercs.filter(m => m.sup === key);
+  const maxM = Math.max(0.0001, ...list.map(m => m.tot));
+  document.getElementById('mercTitle').textContent = key === 'ALL' ? 'Ranking Mercaderistas' : 'Equipo de ' + shortName(key);
+
+  const sum = (f) => list.reduce((a,m) => a + m[f], 0);
+  const n = list.length || 1;
+  document.getElementById('summary').innerHTML = `
+    <div class="kpi"><b>${list.length}</b><span>Mercaderistas</span></div>
+    <div class="kpi"><b>${fmt(sum('exh')/n)}</b><span>Prom. Exhibiciones</span></div>
+    <div class="kpi"><b>${fmt(sum('sos')/n)}</b><span>Prom. SOS</span></div>
+    <div class="kpi"><b>${fmt(sum('tot')/n)}</b><span>Prom. Total</span></div>`;
+
+  const body = document.getElementById('mercBody');
+  body.innerHTML = list.map(m => `
+    <tr class="${m.rank<=3?'r'+m.rank:''}">
+      <td><span class="rank">${m.rank}</span></td>
+      <td class="name">${title(m.name)}${m.rank<=3?'<span class="medal">'+medal(m.rank-1)+'</span>':''}${key==='ALL'?'<small>Sup: '+m.sup+'</small>':''}</td>
+      <td>${fmt(m.exh)}</td>
+      <td>${fmt(m.sos)}</td>
+      <td class="bar-cell"><span class="score">${fmt(m.tot)}</span>
+        <div class="bar"><span style="width:${(m.tot/maxM*100).toFixed(1)}%"></span></div></td>
+    </tr>`).join('');
+  body.classList.remove('fade'); void body.offsetWidth; body.classList.add('fade');
+}
+
+filtersEl.addEventListener('click', e => { const b = e.target.closest('.btn'); if (b) render(b.dataset.key); });
+document.getElementById('supBody').addEventListener('click', e => {
+  const tr = e.target.closest('tr'); if (!tr) return;
+  render(tr.dataset.sup);
+  document.getElementById('filters').scrollIntoView({behavior:'smooth', block:'start'});
+});
+render('ALL');
+
+// confetti + sparkles
+const colors = ['#ffd43b','#f5a800','#ff3b3b','#ffffff','#2a6cf0','#e11d48'];
+const cf = document.getElementById('confetti');
+for (let i = 0; i < 36; i++) {
+  const c = document.createElement('i');
+  c.style.left = Math.random()*100 + 'vw';
+  c.style.background = colors[i % colors.length];
+  c.style.width = (8 + Math.random()*8) + 'px';
+  c.style.height = (16 + Math.random()*16) + 'px';
+  c.style.animationDuration = (7 + Math.random()*9) + 's';
+  c.style.animationDelay = (-Math.random()*16) + 's';
+  cf.appendChild(c);
+}
+for (let i = 0; i < 18; i++) {
+  const s = document.createElement('div');
+  s.className = 'sparkle'; s.textContent = '✦';
+  s.style.left = Math.random()*100 + 'vw'; s.style.top = Math.random()*100 + 'vh';
+  s.style.animationDelay = (Math.random()*2.4) + 's';
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
